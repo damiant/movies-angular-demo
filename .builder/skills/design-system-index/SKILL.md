@@ -12,7 +12,7 @@ Use this skill in any project when asked to index or refresh its design system w
 1. Identify the normalized root of the design-system repository.
 2. Read the adjacent `state.json`. Use that project's cadence, or the 7-day default. On first use, ask the user to choose **7 days**, **14 days**, **30 days**, or **when asked**, then save it.
 3. On invocation, compare today's UTC date (`YYYY-MM-DD`) with the latest saved `lastReminderDate` and `lastIndexedDate`. If neither exists, skip the reminder check. For a day-based cadence, remind when that many days have elapsed and save today's `lastReminderDate`. For **when asked**, remind only on explicit request or relevant component, token, icon, or architecture changes. After a successful index, save today's `lastIndexedDate`. Store dates only, never times. This check runs only when invoked; do not imply background scheduling.
-4. Check for `BUILDER_PAT` without printing its value. If missing, stop and ask the user to create a Builder **Read & Write** token named `BUILDER_PAT` at **Profile → Access Tokens → Manage**, then add it under **Project Settings → Setup → Environment Variables** with **Secret** enabled. Never ask for the token in chat.
+4. Check whether either `BUILDER_PAT` or `BUILDER_PRIVATE_KEY` is configured without printing credential values. If neither is present, stop and ask the user to configure one of these supported credentials as a secret under **Project Settings → Setup → Environment Variables**. For `BUILDER_PAT`, ask them to create a Builder **Read & Write** token at **Profile → Access Tokens → Manage**. Never ask for credentials in chat.
 5. Use Ask User to confirm the command before indexing. Default:
 
    ```bash
