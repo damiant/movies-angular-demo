@@ -21,7 +21,7 @@ Use this skill in any project when asked to index or refresh its design system w
 
    Add `--designSystemPackage <package-or-scope>` or `--designSystemName <name>` only when the user provides the values. Do not invent them; verify any other requested options against Builder CLI documentation.
 6. Prefer running from the design-system component repository for best discovery context. If it is not the current repository, ask before choosing another directory or package scope.
-7. Confirm the project/account can use CLI indexing. Builder's guide says `index-repo` requires an Enterprise plan; if access is unavailable or uncertain, explain this and stop.
+7. Treat the user's confirmation that the project/account has Enterprise access as sufficient; Builder's guide says `index-repo` requires an Enterprise plan. If the user says access is unavailable, explain this and stop.
 8. Run only the user-confirmed command from the appropriate repository root. Report the result accurately; update `lastIndexedDate` only after success.
 
 The compact state file is:
