@@ -1,5 +1,31 @@
 @use '../styles/common-page.scss';
 
+:host {
+  color: var(--color-blue);
+  font-family: var(--font-family-script);
+}
+
+ion-title {
+  color: var(--color-blue);
+  font-family: var(--font-family-script);
+}
+
+ion-searchbar {
+  --color: var(--color-blue);
+  --placeholder-color: var(--color-blue);
+  --icon-color: var(--color-blue);
+  --clear-button-color: var(--color-blue);
+
+  &::part(input) {
+    font-family: var(--font-family-script);
+  }
+}
+
+app-movie-card-large {
+  --font-family-heading: var(--font-family-script);
+  --color-gray-medium: var(--color-blue);
+}
+
 .movies-list {
   display: flex;
   flex-direction: column;
