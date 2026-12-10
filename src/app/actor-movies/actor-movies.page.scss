@@ -1,4 +1,6 @@
-@use '../styles/common-page.scss';
+@use '../styles/common-page';
+@use '../styles/movie-grid';
+@use '../styles/breakpoints' as bp;
 
 .loading-container {
   display: flex;
@@ -11,62 +13,20 @@
   padding-bottom: var(--spacing-xl);
 }
 
-.movies-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: var(--gap-grid-desktop);
-  padding: var(--spacing-lg);
-}
-
 .movie-card {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  height: auto;
   --background: var(--color-white);
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-xl);
-  }
-
   ion-card-header {
-    padding: var(--spacing-sm) 10px 0;
-    flex-shrink: 0;
+    padding-top: var(--spacing-sm);
   }
-
-  ion-card-content {
-    padding: 0 10px 10px 10px;
-    flex-grow: 0;
-    flex-shrink: 0;
-  }
-
-  ion-button {
-    margin: 0;
-  }
-
-  &.clickable {
-    cursor: pointer;
-  }
-}
-
-.movie-poster {
-  height: var(--movie-poster-height);
-  object-fit: cover;
 }
 
 .card-title {
-  font-size: var(--font-size-base) !important;
-  font-weight: 500;
   color: var(--color-gray-dark);
 }
 
 .card-subtitle {
-  display: flex;
   margin-top: var(--spacing-sm);
-  flex-wrap: wrap;
 }
 
 .spacer {
@@ -75,26 +35,13 @@
   align-items: center;
 }
 
-.card-subtitle ion-badge {
-  font-size: 11px;
-}
-
 .card-description {
-  font-size: var(--font-size-xs);
-  color: var(--color-gray-medium);
   padding-top: var(--spacing-sm);
-  margin: 0;
-  line-height: var(--line-height-normal);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .no-movies {
   text-align: center;
-  padding: 40px var(--spacing-lg);
+  padding: var(--spacing-3xl) var(--spacing-lg);
   color: var(--color-gray-medium);
 }
 
@@ -112,49 +59,39 @@
   }
 }
 
-@media (min-width: 641px) {
+@include bp.tablet-up {
   .movies-grid {
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(var(--grid-card-min-width-desktop), 1fr));
   }
 
   .movie-card {
     ion-card-header {
-      padding: var(--spacing-sm) 20px 0;
+      padding-left: var(--spacing-xl);
+      padding-right: var(--spacing-xl);
     }
 
     ion-card-content {
-      padding: 0 20px 20px 20px;
+      padding: 0 var(--spacing-xl) var(--spacing-xl);
     }
   }
 
   .card-title {
-    font-size: calc(var(--font-size-base) * 1.25) !important;
+    font-size: calc(var(--font-size-base) * var(--font-scale-desktop)) !important;
   }
 
   .card-subtitle ion-badge {
-    font-size: 13.75px;
+    font-size: calc(var(--font-size-2xs) * var(--font-scale-desktop));
   }
 
   .card-description {
-    font-size: calc(var(--font-size-xs) * 1.25);
+    font-size: calc(var(--font-size-xs) * var(--font-scale-desktop));
   }
 }
 
-@media (max-width: 576px) {
-  .movies-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--gap-grid-mobile);
-    padding: var(--spacing-md);
-  }
-
-  .movie-poster {
-    height: var(--movie-poster-height-mobile);
-  }
-
+@include bp.mobile {
   .spacer {
-    padding-top: var( --spacing-lg);
+    padding-top: var(--spacing-lg);
     padding-bottom: var(--spacing-sm);
     gap: var(--spacing-sm);
-    display: flex;
   }
 }

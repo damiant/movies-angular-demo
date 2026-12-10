@@ -1,4 +1,4 @@
-@use '../styles/common-page.scss';
+@use '../styles/common-page';
 
 #container {
   text-align: center;
@@ -11,15 +11,15 @@
 }
 
 #container strong {
-  font-size: 20px;
-  line-height: 26px;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-normal);
 }
 
 #container p {
-  font-size: 16px;
-  line-height: 22px;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
 
-  color: #8c8c8c;
+  color: var(--color-gray-subtle);
 
   margin: 0;
 }

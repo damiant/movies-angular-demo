@@ -1,0 +1,85 @@
+@use 'breakpoints' as bp;
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-card-min-width), 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.movie-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  height: auto;
+
+  &:hover {
+    transform: var(--transform-lift);
+    box-shadow: var(--shadow-xl);
+  }
+
+  ion-card-header {
+    padding: 0 var(--spacing-md);
+    flex-shrink: 0;
+  }
+
+  ion-card-content {
+    padding: 0 var(--spacing-md) var(--spacing-md);
+    flex-grow: 0;
+    flex-shrink: 0;
+  }
+
+  ion-button {
+    margin: 0;
+  }
+}
+
+.movie-poster {
+  height: var(--movie-poster-height);
+  object-fit: cover;
+}
+
+.card-title {
+  font-size: var(--font-size-base) !important;
+  font-weight: var(--font-weight-normal);
+}
+
+.card-subtitle {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.card-subtitle ion-badge {
+  font-size: var(--font-size-2xs);
+}
+
+.card-description {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-medium);
+  margin: 0;
+  line-height: var(--line-height-normal);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rating-icon {
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+}
+
+@include bp.mobile {
+  .movies-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+
+  .movie-poster {
+    height: var(--movie-poster-height-mobile);
+  }
+}
