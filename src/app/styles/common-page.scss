@@ -1,9 +1,10 @@
-/* Common page styles */
+@use 'breakpoints' as bp;
+
 ion-content {
   --background: var(--gradient-dark) !important;
 }
 
-@media (min-width: 641px) {
+@include bp.tablet-up {
   .actor-container,
   .movies-list,
   .movie-details-container,
@@ -11,6 +12,6 @@ ion-content {
   #container {
     margin-left: auto;
     margin-right: auto;
-    max-width: 950px;
+    max-width: var(--content-width-wide);
   }
 }

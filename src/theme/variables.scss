@@ -1,162 +1,200 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// Design tokens. Component styles must reference these; do not hardcode values.
+// Media-query breakpoints cannot use CSS variables, see app/styles/_breakpoints.scss.
 
 :root {
   // ========================================
-  // LAYOUT & SPACING
+  // COLOR - PALETTE
   // ========================================
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 12px;
-  --spacing-lg: 16px;
-  --spacing-xl: 20px;
-  --spacing-2xl: 30px;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-gold: #ffd700;
 
-  --card-margin-bottom: 20px;
-  --card-margin-bottom-mobile: 15px;
-  --card-padding-bottom: 80px;
+  --color-blue: #1e56c4;
+  --color-blue-shade: #1a4bac;
+  --color-blue-tint: #3566ca;
+  --color-dark-green: #1a4d2e;
+  --color-forest: #0d2d1a;
+  --color-sage-green: #7a9b7f;
+  --color-sage-shade: #6b8770;
+  --color-sage-tint: #87a88c;
+  --color-sage-dark: #5a7b5f;
+  --color-beige: #e8d4c0;
+  --color-beige-shade: #cdbba7;
+  --color-beige-tint: #eadac6;
+  --color-magenta: #c41e5a;
+  --color-magenta-shade: #ac1950;
+  --color-magenta-tint: #ca356b;
+  --color-burgundy: #6b2d3e;
+  --color-burgundy-shade: #5d2736;
+  --color-burgundy-tint: #7a4151;
+
+  --color-gray-dark: #333;
+  --color-gray-medium: #666;
+  --color-gray-light: #999;
+  --color-gray-subtle: #8c8c8c;
+  --color-gray-lighter: #eee;
+  --color-gray-bg: #f0f0f0;
+  --color-border: #e0e0e0;
+
+  --color-overlay-medium: rgba(0, 0, 0, 0.5);
+  --color-overlay-strong: rgba(0, 0, 0, 0.7);
+  --color-shadow-light: rgba(0, 0, 0, 0.1);
+  --color-shadow-medium: rgba(0, 0, 0, 0.2);
+  --color-shadow-dark: rgba(0, 0, 0, 0.3);
 
   // ========================================
-  // BORDER RADIUS
+  // COLOR - IONIC THEME (maps brand palette to Ionic roles)
   // ========================================
-  --border-radius-sm: 12px;
-  --border-radius-md: 20px;
-  --border-radius-lg: 50%;
+  --ion-color-primary: var(--color-blue);
+  --ion-color-primary-rgb: 30, 86, 196;
+  --ion-color-primary-contrast: var(--color-white);
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: var(--color-blue-shade);
+  --ion-color-primary-tint: var(--color-blue-tint);
+
+  --ion-color-secondary: var(--color-magenta);
+  --ion-color-secondary-rgb: 196, 30, 90;
+  --ion-color-secondary-contrast: var(--color-white);
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: var(--color-magenta-shade);
+  --ion-color-secondary-tint: var(--color-magenta-tint);
+
+  --ion-color-tertiary: var(--color-sage-green);
+  --ion-color-tertiary-rgb: 122, 155, 127;
+  --ion-color-tertiary-contrast: var(--color-white);
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: var(--color-sage-shade);
+  --ion-color-tertiary-tint: var(--color-sage-tint);
+
+  --ion-color-warning: var(--color-beige);
+  --ion-color-warning-rgb: 232, 212, 192;
+  --ion-color-warning-contrast: var(--color-gray-dark);
+  --ion-color-warning-contrast-rgb: 51, 51, 51;
+  --ion-color-warning-shade: var(--color-beige-shade);
+  --ion-color-warning-tint: var(--color-beige-tint);
+
+  --ion-color-danger: var(--color-burgundy);
+  --ion-color-danger-rgb: 107, 45, 62;
+  --ion-color-danger-contrast: var(--color-white);
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: var(--color-burgundy-shade);
+  --ion-color-danger-tint: var(--color-burgundy-tint);
+
+  // ========================================
+  // COLOR - GRADIENTS
+  // ========================================
+  --gradient-primary: linear-gradient(135deg, var(--color-dark-green) 0%, var(--color-sage-green) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--color-magenta) 0%, var(--color-burgundy) 100%);
+  --gradient-dark: linear-gradient(135deg, var(--color-forest) 0%, var(--color-sage-dark) 100%);
 
   // ========================================
   // TYPOGRAPHY
   // ========================================
   --font-family-body: 'Noto Sans', sans-serif;
   --font-family-heading: 'Poppins', sans-serif;
-  
+
+  --font-size-2xs: 11px;
   --font-size-xs: 12px;
   --font-size-sm: 13px;
   --font-size-base: 14px;
   --font-size-lg: 16px;
+  --font-size-md: 18px;
   --font-size-xl: 20px;
   --font-size-2xl: 24px;
   --font-size-3xl: 28px;
+  --font-size-4xl: 32px;
+  --font-size-5xl: 48px;
+  --font-scale-desktop: 1.25;
 
   --font-weight-normal: 500;
   --font-weight-bold: 600;
+  --font-weight-heavy: 700;
 
   --line-height-normal: 1.4;
   --line-height-relaxed: 1.6;
 
   // ========================================
-  // COLORS - Design System Palette
+  // SPACING
   // ========================================
-  --color-white: #fff;
-  --color-black: #000;
-  
-  // Primary Brand Colors
-  --color-dark-green: #1a4d2e;
-  --color-sage-green: #7a9b7f;
-  --color-beige: #e8d4c0;
-  --color-magenta: #c41e5a;
-  --color-burgundy: #6b2d3e;
-  
-  // Neutral Grays
-  --color-gray-dark: #333;
-  --color-gray-medium: #666;
-  --color-gray-light: #999;
-  --color-gray-lighter: #eee;
-  --color-gray-bg: #f0f0f0;
-  --color-border: #e0e0e0;
-  
-  // Shadows
-  --color-shadow-light: rgba(0, 0, 0, 0.1);
-  --color-shadow-medium: rgba(0, 0, 0, 0.2);
-  --color-shadow-dark: rgba(0, 0, 0, 0.3);
-
-  --gradient-primary: linear-gradient(135deg, var(--color-dark-green) 0%, var(--color-sage-green) 100%);
-  --gradient-accent: linear-gradient(135deg, var(--color-magenta) 0%, var(--color-burgundy) 100%);
-  --gradient-dark: linear-gradient(135deg, #0d2d1a 0%, #5a7b5f 100%);
+  --spacing-2xs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 30px;
+  --spacing-3xl: 40px;
+  --spacing-4xl: 80px;
 
   // ========================================
-  // SHADOWS
+  // RADIUS
   // ========================================
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.2);
-  --shadow-xl: 0 4px 12px rgba(0, 0, 0, 0.15);
-  --shadow-2xl: 0 6px 12px rgba(0, 0, 0, 0.3);
+  --radius-xs: 4px;
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-pill: 50px;
+  --radius-full: 50%;
 
   // ========================================
-  // COMPONENT SIZES
+  // BORDER
   // ========================================
+  --border-width-thin: 1px;
+  --border-width-md: 2px;
+  --border-width-thick: 3px;
+
+  // ========================================
+  // ELEVATION
+  // ========================================
+  --shadow-sm: 0 2px 4px var(--color-shadow-light);
+  --shadow-md: 0 4px 6px var(--color-shadow-light);
+  --shadow-lg: 0 4px 8px var(--color-shadow-medium);
+  --shadow-xl: 0 4px 12px var(--color-shadow-medium);
+  --shadow-2xl: 0 6px 12px var(--color-shadow-dark);
+
+  --z-index-raised: 10;
+  --z-index-sticky: 100;
+
+  // ========================================
+  // MOTION
+  // ========================================
+  --motion-duration-fast: 0.2s;
+  --motion-duration-base: 0.3s;
+  --motion-duration-bounce: 0.8s;
+  --motion-ease: ease;
+  --motion-ease-in-out: ease-in-out;
+  --transition-fast: var(--motion-duration-fast) var(--motion-ease);
+  --transition-base: var(--motion-duration-base) var(--motion-ease-in-out);
+
+  --transform-lift: translateY(calc(var(--spacing-xs) * -1));
+  --scale-pressed: 0.95;
+  --scale-bounce: 1.15;
+  --opacity-pressed: 0.7;
+
+  // ========================================
+  // SIZING
+  // ========================================
+  --icon-size-xs: 14px;
+  --icon-size-sm: 20px;
+  --icon-button-size: 40px;
+
   --avatar-size: 80px;
-  --avatar-size-mobile: 120px;
-  --actor-profile-size: 150px;
-  --actor-profile-size-mobile: 120px;
-  --fab-button-size: 56px;
-  --fab-button-size-mobile: 44.8px;
-  --icon-size-sm: 19.2px;
-  --icon-size-md: 24px;
+  --avatar-size-sm: 70px;
+  --avatar-size-profile: 150px;
+  --avatar-size-profile-mobile: 120px;
+
   --movie-image-height: 400px;
-  --movie-image-height-mobile: 300px;
+  --movie-image-height-mobile: 250px;
+  --movie-hero-height: 500px;
   --movie-poster-height: 200px;
   --movie-poster-height-mobile: 160px;
-  --actor-avatar-size: 80px;
-  --actor-avatar-size-mobile: 70px;
-  --movie-details-max-width: 600px;
-  --cast-avatar-size: 80px;
-  --cast-avatar-size-mobile: 70px;
-  --cast-font-size: 32px;
-  --actor-name-font-size: 28px;
-  --actor-header-padding: 20px;
-  --movie-card-border: 2px;
+  --badge-height: 24px;
 
-  // ========================================
-  // ANIMATIONS
-  // ========================================
-  --animation-pulse-duration: 0.6s;
-  --animation-float-duration: 1.5s;
-  --animation-hover-duration: 0.2s;
-  --animation-ease: ease-out;
-
-  // ========================================
-  // BREAKPOINTS
-  // ========================================
-  --breakpoint-mobile: 576px;
-
-  // ========================================
-  // RESPONSIVE VALUES
-  // ========================================
-  --gap-buttons: 16px;
-  --gap-buttons-mobile: 12px;
-  --gap-avatars: 16px;
-  --gap-grid-desktop: 12px;
-  --gap-grid-mobile: 10px;
-
-  // ========================================
-  // FAB BUTTON STYLES
-  // ========================================
-  --fab-button-padding-start: 0;
-  --fab-button-padding-end: 0;
-  --fab-button-border-radius: 50%;
-  --fab-button-box-shadow: var(--shadow-lg);
-  --fab-button-background: currentColor;
-  --fab-button-background-activated: currentColor;
-  --fab-button-background-focused: currentColor;
-  --fab-button-background-hover: currentColor;
-  --fab-button-color: var(--color-white);
-
-  // ========================================
-  // FOOTER STYLES
-  // ========================================
-  --footer-padding: 16px 0;
-  --footer-margin-top: 20px;
-  --footer-background: transparent;
-  --footer-buttons-z-index: 10;
-  --footer-buttons-transform: translateY(-50%);
-
-  // ========================================
-  // FLOATING TEXT STYLES
-  // ========================================
-  --floating-text-bottom: 80px;
-  --floating-text-font-size: var(--font-size-lg);
-  --floating-text-font-weight: var(--font-weight-bold);
-  --floating-text-color: var(--color-white);
-  --floating-text-background: var(--color-black);
+  --content-width-narrow: 600px;
+  --content-width-wide: 950px;
+  --grid-card-min-width: 150px;
+  --grid-card-min-width-desktop: 300px;
+  --page-bottom-padding: 80px;
+  --page-spacing-height: 100px;
+  --footer-hidden-offset: 120px;
 }

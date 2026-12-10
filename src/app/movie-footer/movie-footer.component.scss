@@ -6,19 +6,19 @@
   display: flex;
   justify-content: center;
   width: 90%;
-  --background: rgba(0, 0, 0,0.7 );
-  border-top: 1px solid var(--color-border);
-  z-index: 100;
+  --background: var(--color-overlay-strong);
+  border-top: var(--border-width-thin) solid var(--color-border);
+  z-index: var(--z-index-sticky);
   margin-left: 5%;
   margin-right: 5%;
   margin-bottom: var(--spacing-lg);
-  border-radius: 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  padding: 8px;
-  transition: transform 0.3s ease-in-out;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2xl);
+  padding: var(--spacing-sm);
+  transition: transform var(--transition-base);
 
   &.hidden {
-    transform: translateY(120px);
+    transform: translateY(var(--footer-hidden-offset));
   }
 
   ion-segment-button {
@@ -27,16 +27,16 @@
     --padding-end: var(--spacing-md);
     --padding-top: var(--spacing-sm);
     --padding-bottom: var(--spacing-sm);
-    --color: white;
-    --color-checked: white;
-    --background-checked: black;
-    --indicator-height: 0px;
-    --border-radius: 20px;
-    padding: 6px;
+    --color: var(--color-white);
+    --color-checked: var(--color-white);
+    --background-checked: var(--color-black);
+    --indicator-height: 0;
+    --border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
     font-weight: var(--font-weight-bold);
 
     &.bounce {
-      animation: bounce 0.8s ease-in-out;
+      animation: bounce var(--motion-duration-bounce) var(--motion-ease-in-out);
     }
   }
 }
@@ -46,69 +46,12 @@
     transform: scale(1);
   }
   25% {
-    transform: scale(1.15);
+    transform: scale(var(--scale-bounce));
   }
   50% {
     transform: scale(1);
   }
   75% {
-    transform: scale(1.15);
-  }
-}
-
-.floating-texts {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  pointer-events: none;
-  height: 200px;
-}
-
-.floating-text {
-  position: absolute;
-  bottom: var(--floating-text-bottom);
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: var(--floating-text-font-size);
-  font-weight: var(--floating-text-font-weight);
-  color: var(--floating-text-color);
-  text-shadow: var(--shadow-sm);
-  white-space: nowrap;
-  background: var(--floating-text-background);
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border-radius: var(--border-radius-md);
-  animation: float-up var(--animation-float-duration) var(--animation-ease) forwards;
-}
-
-@keyframes float-up {
-  0% {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-80px);
-  }
-}
-
-@media (max-width: 576px) {
-  .fab-button {
-    width: var(--fab-button-size-mobile);
-    height: var(--fab-button-size-mobile);
-
-    ion-icon {
-      font-size: var(--icon-size-sm);
-    }
-  }
-
-  .fab-buttons-container {
-    gap: var(--gap-buttons-mobile);
-    padding: 0 var(--spacing-md);
-  }
-
-  .floating-text {
-    font-size: 14px;
-    padding: 6px 12px;
+    transform: scale(var(--scale-bounce));
   }
 }
